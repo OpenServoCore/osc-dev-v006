@@ -1,0 +1,975 @@
+(kicad_symbol_lib
+	(version 20251024)
+	(generator "kicad_symbol_editor")
+	(generator_version "10.0")
+	(symbol "CH32V006F8P6"
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "U"
+			(at 0 16.51 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "CH32V006F8P6"
+			(at 0 -16.51 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm"
+			(at -1.016 -22.352 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C52753342"
+			(at -1.27 -25.4 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "CH32V006F8P6_0_1"
+			(rectangle
+				(start -13.97 19.05)
+				(end 13.97 -19.05)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(circle
+				(center -12.7 17.78)
+				(radius 0.38)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "CH32V006F8P6_1_1"
+			(pin bidirectional line
+				(at -16.51 11.43 0)
+				(length 2.54)
+				(name "PD4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(alternate "A7" passive line)
+				(alternate "OPO0" passive line)
+				(alternate "RTS_9" output line)
+				(alternate "SCK_4" bidirectional line)
+				(alternate "T1C4_3" bidirectional line)
+				(alternate "T1ETR_1" input line)
+				(alternate "T1ETR_4" input line)
+				(alternate "T1ETR_5" input line)
+				(alternate "T1ETR_6" input line)
+				(alternate "T2C1ETR" input line)
+				(alternate "T2C2_7" bidirectional line)
+			)
+			(pin bidirectional line
+				(at -16.51 8.89 0)
+				(length 2.54)
+				(name "PD5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(alternate "A5" passive line)
+				(alternate "CTS_9" input line)
+				(alternate "MISO_4" bidirectional line)
+				(alternate "RX_1" input line)
+				(alternate "T2C4_3" bidirectional line)
+				(alternate "TX" output line)
+			)
+			(pin bidirectional line
+				(at -16.51 6.35 0)
+				(length 2.54)
+				(name "PD6"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(alternate "A6" passive line)
+				(alternate "MOSI_4" bidirectional line)
+				(alternate "RX" input line)
+				(alternate "T2C3_3" bidirectional line)
+				(alternate "TX_1" output line)
+			)
+			(pin bidirectional line
+				(at -16.51 3.81 0)
+				(length 2.54)
+				(name "PD7"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(alternate "CTS_4" input line)
+				(alternate "CTS_5" input line)
+				(alternate "OPN2" passive line)
+				(alternate "OPP1" passive line)
+				(alternate "PA4" bidirectional line)
+				(alternate "RST" input line)
+				(alternate "T2C4" bidirectional line)
+				(alternate "T2C4_1" bidirectional line)
+				(alternate "U2CTS" input line)
+				(alternate "U2CTS_5" input line)
+				(alternate "U2TX_1" output line)
+			)
+			(pin bidirectional line
+				(at -16.51 1.27 0)
+				(length 2.54)
+				(name "PA1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(alternate "A1" passive line)
+				(alternate "OPN0" passive line)
+				(alternate "RX_8" input line)
+				(alternate "SCK_5" bidirectional line)
+				(alternate "T1C2" bidirectional line)
+				(alternate "T1C2_1" bidirectional line)
+				(alternate "T1C2_9" bidirectional line)
+				(alternate "T2C2_5" bidirectional line)
+				(alternate "T2C2_6" bidirectional line)
+				(alternate "U2RTS_2" output line)
+				(alternate "U2RTS_3" output line)
+				(alternate "U2RTS_4" output line)
+				(alternate "U2RTS_5" output line)
+				(alternate "XI" input line)
+			)
+			(pin bidirectional line
+				(at -16.51 -1.27 0)
+				(length 2.54)
+				(name "PA2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "6"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(alternate "A0" passive line)
+				(alternate "IETR_1" input line)
+				(alternate "MOSI_5" bidirectional line)
+				(alternate "OPP0" passive line)
+				(alternate "T1C2N" bidirectional line)
+				(alternate "T1C2N_1" bidirectional line)
+				(alternate "T1C2N_4" bidirectional line)
+				(alternate "T1C2N_5" bidirectional line)
+				(alternate "T1C2N_6" bidirectional line)
+				(alternate "T1C3_9" bidirectional line)
+				(alternate "T2C3_5" bidirectional line)
+				(alternate "T2C3_6" bidirectional line)
+				(alternate "T2C3_7" bidirectional line)
+				(alternate "U2TX_2" output line)
+				(alternate "XO" output line)
+			)
+			(pin power_in line
+				(at -16.51 -3.81 0)
+				(length 2.54)
+				(name "VSS"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "7"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin bidirectional line
+				(at -16.51 -6.35 0)
+				(length 2.54)
+				(name "PD0"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "8"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(alternate "OPN1" passive line)
+				(alternate "SDA_1" bidirectional line)
+				(alternate "T1C1N" bidirectional line)
+				(alternate "T1C1N_1" bidirectional line)
+				(alternate "T1C3N_4" bidirectional line)
+				(alternate "T1C3N_5" bidirectional line)
+				(alternate "T1C3N_6" bidirectional line)
+				(alternate "TX_2" output line)
+			)
+			(pin power_in line
+				(at -16.51 -8.89 0)
+				(length 2.54)
+				(name "VDD"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "9"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin bidirectional line
+				(at -16.51 -11.43 0)
+				(length 2.54)
+				(name "PC0"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "10"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(alternate "MOSI_3" bidirectional line)
+				(alternate "NSS_1" bidirectional line)
+				(alternate "T1C1N_7" bidirectional line)
+				(alternate "T1C1N_9" bidirectional line)
+				(alternate "T1C3_2" bidirectional line)
+				(alternate "T2C1ETR_4" bidirectional line)
+				(alternate "T2C3" bidirectional line)
+				(alternate "T2C3_1" bidirectional line)
+				(alternate "TX_3" output line)
+			)
+			(pin bidirectional line
+				(at 16.51 -11.43 180)
+				(length 2.54)
+				(name "PC1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "11"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(alternate "NSS" bidirectional line)
+				(alternate "NSS_5" bidirectional line)
+				(alternate "RX_3" input line)
+				(alternate "SDA" bidirectional line)
+				(alternate "T1BK_2" input line)
+				(alternate "T1BK_3" input line)
+				(alternate "T1C2N_7" bidirectional line)
+				(alternate "T1C2N_9" bidirectional line)
+				(alternate "T2C1ETR_1" bidirectional line)
+				(alternate "T2C1ETR_3" bidirectional line)
+				(alternate "T2C2_4" bidirectional line)
+				(alternate "T2C4_2" bidirectional line)
+			)
+			(pin bidirectional line
+				(at 16.51 -8.89 180)
+				(length 2.54)
+				(name "PC2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "12"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(alternate "RETR_1" input line)
+				(alternate "RTS" output line)
+				(alternate "RTS_2" output line)
+				(alternate "SCL" bidirectional line)
+				(alternate "T1BK" input line)
+				(alternate "T1BK_1" input line)
+				(alternate "T1C3N_7" bidirectional line)
+				(alternate "T1C3N_9" bidirectional line)
+				(alternate "T1ETR_3" input line)
+				(alternate "T2C2_2" bidirectional line)
+			)
+			(pin bidirectional line
+				(at 16.51 -6.35 180)
+				(length 2.54)
+				(name "PC3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "13"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(alternate "CTS_2" input line)
+				(alternate "T1C1N_2" bidirectional line)
+				(alternate "T1C1N_3" bidirectional line)
+				(alternate "T1C3" bidirectional line)
+				(alternate "T1C3_1" bidirectional line)
+				(alternate "T1C3_5" bidirectional line)
+				(alternate "T2C3_4" bidirectional line)
+			)
+			(pin bidirectional line
+				(at 16.51 -3.81 180)
+				(length 2.54)
+				(name "PC4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "14"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(alternate "A2" passive line)
+				(alternate "MCO" output line)
+				(alternate "NSS_2" bidirectional line)
+				(alternate "NSS_6" bidirectional line)
+				(alternate "RX_9" input line)
+				(alternate "T1C1_3" bidirectional line)
+				(alternate "T1C1_7" bidirectional line)
+				(alternate "T1C1_8" bidirectional line)
+				(alternate "T1C2N_2" bidirectional line)
+				(alternate "T1C4" bidirectional line)
+				(alternate "T1C4_1" bidirectional line)
+				(alternate "U2TX_5" output line)
+			)
+			(pin bidirectional line
+				(at 16.51 -1.27 180)
+				(length 2.54)
+				(name "PC5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "15"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(alternate "RST" input line)
+				(alternate "SCK" bidirectional line)
+				(alternate "SCK_1" bidirectional line)
+				(alternate "SCL_2" bidirectional line)
+				(alternate "T1C2_7" bidirectional line)
+				(alternate "T1C2_8" bidirectional line)
+				(alternate "T1C3_3" bidirectional line)
+				(alternate "T1ETR" input line)
+				(alternate "T1ETR_2" input line)
+				(alternate "T2C1ETR_2" bidirectional line)
+				(alternate "TX_6" output line)
+			)
+			(pin bidirectional line
+				(at 16.51 1.27 180)
+				(length 2.54)
+				(name "PC6"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "16"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(alternate "CTS_1" input line)
+				(alternate "CTS_3" input line)
+				(alternate "MOSI" bidirectional line)
+				(alternate "MOSI_1" bidirectional line)
+				(alternate "RX_6" input line)
+				(alternate "SDA_2" bidirectional line)
+				(alternate "T1C1_2" bidirectional line)
+				(alternate "T1C3N_3" bidirectional line)
+				(alternate "T1C3_7" bidirectional line)
+				(alternate "T1C3_8" bidirectional line)
+			)
+			(pin bidirectional line
+				(at 16.51 3.81 180)
+				(length 2.54)
+				(name "PC7"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "17"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(alternate "CTS_6" input line)
+				(alternate "CTS_7" input line)
+				(alternate "MISO" bidirectional line)
+				(alternate "MISO_1" bidirectional line)
+				(alternate "MISO_6" bidirectional line)
+				(alternate "RTS_1" output line)
+				(alternate "RTS_3" output line)
+				(alternate "T1C2_2" bidirectional line)
+				(alternate "T1C2_3" bidirectional line)
+				(alternate "T1C4_7" bidirectional line)
+				(alternate "T1C4_8" bidirectional line)
+				(alternate "T2C2_3" bidirectional line)
+			)
+			(pin bidirectional line
+				(at 16.51 6.35 180)
+				(length 2.54)
+				(name "PD1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "18"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(alternate "IETR" input line)
+				(alternate "OPP3" passive line)
+				(alternate "RX_2" input line)
+				(alternate "RX_5" input line)
+				(alternate "SCL_1" bidirectional line)
+				(alternate "SDA_4" bidirectional line)
+				(alternate "SWDIO" bidirectional line)
+				(alternate "T1C3N" bidirectional line)
+				(alternate "T1C3N_1" bidirectional line)
+				(alternate "T1C3N_2" bidirectional line)
+				(alternate "T1C4_4" bidirectional line)
+				(alternate "T1C4_5" bidirectional line)
+				(alternate "TX_4" output line)
+				(alternate "U2RX_5" input line)
+			)
+			(pin bidirectional line
+				(at 16.51 8.89 180)
+				(length 2.54)
+				(name "PD2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "19"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(alternate "A3" passive line)
+				(alternate "CTS_8" input line)
+				(alternate "SCK_2" bidirectional line)
+				(alternate "T1C1" bidirectional line)
+				(alternate "T1C1_1" bidirectional line)
+				(alternate "T1C2N_3" bidirectional line)
+				(alternate "T2C3_2" bidirectional line)
+				(alternate "U2TX_3" output line)
+			)
+			(pin bidirectional line
+				(at 16.51 11.43 180)
+				(length 2.54)
+				(name "PD3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "20"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(alternate "A4" passive line)
+				(alternate "CTS" input line)
+				(alternate "MOSI_2" bidirectional line)
+				(alternate "NSS_4" bidirectional line)
+				(alternate "OPP2" passive line)
+				(alternate "RETR" input line)
+				(alternate "RTS_8" output line)
+				(alternate "T1C4_2" bidirectional line)
+				(alternate "T2C1ETR_7" bidirectional line)
+				(alternate "T2C2" bidirectional line)
+				(alternate "T2C2_1" bidirectional line)
+				(alternate "U2RX_3" input line)
+			)
+		)
+		(embedded_fonts no)
+	)
+	(symbol "SH1.0MM-4P-WT"
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "CN"
+			(at 0 7.62 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "SH1.0MM-4P-WT"
+			(at 0 -7.62 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "osc-dev-v006:CONN-SMD_SH1.0MM-4P-WT"
+			(at 0 -10.16 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C53055320.html"
+			(at 0 -12.7 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "SH 1.0mm 4P right-angle SMD"
+			(at 0 -17.78 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C53055320"
+			(at 0 -15.24 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "SH1.0MM-4P-WT_0_1"
+			(rectangle
+				(start -3.81 6.35)
+				(end 3.81 -6.35)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(circle
+				(center -1.27 5.08)
+				(radius 0.38)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(pin passive line
+				(at -6.35 3.81 0)
+				(length 2.54)
+				(name "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -6.35 1.27 0)
+				(length 2.54)
+				(name "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -6.35 -1.27 0)
+				(length 2.54)
+				(name "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -6.35 -3.81 0)
+				(length 2.54)
+				(name "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 6.35 2.54 180)
+				(length 2.54)
+				(name "MP"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 6.35 -2.54 180)
+				(length 2.54)
+				(name "MP"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "6"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+	(symbol "osc-logo"
+		(exclude_from_sim yes)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "LOGO"
+			(at 0 3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "osc-logo"
+			(at 0 -3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "osc-dev-v006:osc"
+			(at 0 -6.35 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "OSC logo, gold mask art (footprint osc-dev-v006:osc)"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "osc-logo_0_1"
+			(circle
+				(center -5.08 0)
+				(radius 2.032)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center -5.08 0)
+				(radius 1.016)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center 0 0)
+				(radius 2.032)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -2.032 0) (xy 2.032 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(arc
+				(start 6.517 -1.437)
+				(mid 3.048 0)
+				(end 6.517 1.437)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+	)
+)
