@@ -1,6 +1,6 @@
 # V006 Feature Budget
 
-This sheet shows what each firmware feature costs on the CH32V006 in flash, RAM, stack and CPU, and whether the whole feature set fits. The image measured is the `osc-dev-v006` app at 6d8d1472, built the way CI builds it (`cargo build --release -p osc-dev-v006-app`, opt-level 3, LTO, one codegen unit). Flash, RAM and static counts come from that ELF. CPU numbers are bench measurements where one exists and static counts where none does. Every row says which kind it is. The bench measurements were taken on earlier images and have not been re-run on this one.
+This sheet shows what each firmware feature costs on the CH32V006 in flash, RAM, stack and CPU, and whether the whole feature set fits. The image measured is the `osc-dev-v006` app at 6d8d1472, built the way CI builds it (`cargo build --release -p osc-dev-v006-app`, opt-level 3, LTO, one codegen unit). Flash, RAM and static counts come from that ELF. CPU numbers are bench measurements where one exists and static counts where none does. Every row says which kind it is. The bench measurements were taken on earlier images and have not been re-run on this one. The Limits and Winding estimate rows carry one more measurement: the size delta between the release images at 013ec045 and 54698078, built the same way, which is what the thermal band cost over that base.
 
 Short answer: everything fits. Flash is not the limit (6.7 KB left). CPU is not the limit at one host (load 31-35% with torque off). RAM is the limit, and the stack is the part that runs out. The planned fusion rings alone would use 84% of the RAM that can still be added.
 
@@ -41,9 +41,9 @@ Columns:
 | Fusion (pot) observer | 666 | 12 | S: 197 ins, 10 muls (5 widening per the fusion plan) | MEDIUM (OBSERVER) | core (the only source under the floor) |
 | Trajectory + position loop | 968 | ~20 | S: 141 ins inline + `step_position` 550 B out of line | MEDIUM (TRAJECTORY) | core |
 | Velocity loop | 578 | 4 | S: 175 ins, 8 muls | MEDIUM (VELOCITY) | core |
-| Limits, stall, endstops, derate, detectors | 362 | ~30 | S: 103 ins, 1 mul | MEDIUM (LIMITS) | core |
+| Limits: four-term min (cap, derate, rail, goal), press and collision detectors, endstops | 776 LIMITS body | 16 | S (five-term image): LIMITS 248 ins, 3 muls (193 ins, 5 muls before); E: +140 HCLK including headroom. Rail fold +17 ins at RAIL, E +59 HCLK. The I2t fold those counts include is retired and nothing has re-counted them; the heats it kept are the winding estimate's, whose row carries the measured delta. | MEDIUM (LIMITS, RAIL), SLOW | core |
 | Rail estimator (vbus) | 130 | 16 | S: 41 ins, 2 muls | MEDIUM (RAIL) | core |
-| Winding thermometer | 2,868 | 104 | S: 535 ins, 14 muls inline + 1,172 B out of line, ~0 averaged | SLOW | runtime (gated by the `rtherm_*` thresholds), module |
+| Winding estimate (board NTC + two heats on the warmed input, NTC fault), in place of the winding thermometer | 32 | 18 | S: two multiplies on the SLOW due for the warmed input, one multiply and a shift per node on the finish, ~0 averaged. The one-node estimate measured 24 B / 6 B on the sheet's image; the band from 013ec045 (one node beside the I2t fold) to 54698078 (two heats on the warmed input, the derate as the one thermal path, the NTC fault) measured text +8 B, data 0, bss +12 B between the two release images. The thermometer's row was 2,868 B / 104 B; the band that replaced it measured text -2,844 B and bss -116 B on the release image | SLOW | runtime (no NTC curve = UNSET; both gains 0 reads the NTC alone), module |
 | Shunt burst (ident) | 1,014 | 1,932 | 0 at rest; the kernel stops for ~1.04 ms per burst | on request | runtime, module (identification needs it) |
 | Position table (`pos_lut`) | 748 | 514 | S: 53 ins, 3 muls per linearization | MEDIUM (OBSERVER) | runtime (`lut_live`) |
 | Fast decay | ~100-150 (E, spread over the fast path, motor write, config) | 0 | a few branches per tick | FAST | runtime (`openloop_decay`) |
@@ -86,7 +86,7 @@ The two biggest CPU consumers are the host-frame service in the bus ISRs (80-160
 | `SHARED.table` | 1,024 | control table, the ADC scans landing in its tick block |
 | `SHARED.pos_lut` | 514 | position table, 257 x i16 |
 | `RING` | 512 | transport RX ring |
-| `KERNEL` | 636 | fast 72, medium 252 (winding thermometer 104), config snapshot 156, command 36, timing 36, TEL lane 48, io 28, latch/phase 8 |
+| `KERNEL` | 538 | fast 72, medium 154 (winding estimate 6), config snapshot 156, command 36, timing 36, TEL lane 48, io 28, latch/phase 8 |
 | `TEL_CHANNEL` | 436 | TEL frame images and arm mailbox |
 | `CELLS` (.data) | 236 | ServoBus 220 (TX engine 40, clock discipline 64, chain 20, framer 16, pending 16, TEL burst 12, misc 52), LED 16 |
 | `crc::SNAPSHOT` | 256 | reply payload span for the SPI CRC engine |
@@ -112,7 +112,6 @@ The same frames as with the bus on top, nested in the other order. That sums to 
 | Item | Flash B | RAM B | CPU | Basis |
 |---|---|---|---|---|
 | Fusion step 4, offset form | ~300-400 | **640** (two rings of 80 x u32 for a 40 ms window) + ~12 state | +2 muls and two ring writes in the OBSERVER phase: <0.1 pt averaged | RAM from the fusion plan; the rest is E |
-| Thermometer fix | ~100-300 | ~8-16 | SLOW rate: ~0 | E |
 | Encoder support | per board | per board | atan2 in software CORDIC costs ~3-5 us per sin/cos: ~0.6-1 pt at the medium rate, 6-10 pts at the fast rate | note only |
 | **Sum** | **~0.4-0.7 KB** | **~670** | **<0.5 pt** | |
 
