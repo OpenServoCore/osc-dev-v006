@@ -29,3 +29,9 @@ bench-telcost = ["bench", "osc-servo-ch32/bench-telcost"]
 bench-window = ["bench", "osc-servo-ch32/bench-window"]
 # The notebooks' experiment image (scripts/build-image.sh --experiment).
 experiment = ["osc-servo-ch32/experiment"]
+# The bench image with the loop-margin stimulus, for `osc-lab margin`
+# (scripts/build-image.sh --margin).
+margin = ["bench", "osc-servo-ch32/loop-margin"]
+
+[build-dependencies]
+osc-board-file = { path = "../../../lib/board-file" }
