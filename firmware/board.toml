@@ -32,6 +32,15 @@ ntc = "A0"
 shunt_r_mohm = 60
 # SS54 OR-ing Schottkys (Dp1, Dp2) between the supply inputs and VSYS.
 rail_drop_mv = 250
+# The lowest rail the board can read, not a battery-health line: the rail
+# fold takes the current to 0 here so a stall cannot sag the chip off its
+# own supply. Under a 3.70 V supply the regulator leaves regulation, VDD
+# (the ADC's reference) follows the rail down, and the rail reading stops
+# at 857-862 counts at every level to 2.70 V (notebooks
+# stages/5-closed-loop/calibration/mg90-d__dev-v006-2A-D.rail-walk-2026-11-14.json),
+# so a floor under that plateau never binds. 3.5 V is 869 counts, just over
+# it. Battery protection is the application's, on the vbus it reads.
+rail_floor_mv = 3500
 vdd_mv = 3300
 # Scan order is [high tap, low tap, shunt, pos, vbus, ntc], the taps
 # following the drive direction. The i floor sits inside the settle gain's
@@ -65,7 +74,8 @@ vmotor_divider = { top_ohm = 6_400, bot_ohm = 1_600 }
 vbus_divider = { top_ohm = 6_400, bot_ohm = 1_600 }
 # VB: 3V3 -430- VB -100- GND.
 vmotor_bias = { top_ohm = 430, bot_ohm = 100 }
-ntc = { pullup_ohm = 10_000, r25_ohm = 10_000, beta = 3950 }
+# The NTC sits in room air beside the bridge, not on the motor can.
+ntc = { pullup_ohm = 10_000, r25_ohm = 10_000, beta = 3950, site = "Air" }
 
 # The amplifier's step response at the crest sample, op-amp in normal mode,
 # board #1: the shunt approaches its plateau from below, about 4.5% low at
@@ -82,6 +92,29 @@ q15 = [
     33052, 33020, 32982, 32938, 32900, 32868, 32841, 32824, 32806, 32785,
 ]
 
+# Stage 1 characterization of the bring-up unit (rev 2A board D, notebooks
+# stages/1-board), published read-only in CALIB for the host; the firmware
+# reads none of it. A board with no stage 1 states every word 0.
+[characterization]
+# sample-timing results/dev-v006-2A-D.json window_scale, 1.006332: the k the
+# identification notebook's seated burst fit divides R and L by. Q15.
+window_scale_q15 = 32975
+# terminal-chain results/dev-v006-2A-D.json terminal_offset_counts, +2.382
+# counts off the driven tap difference. Q4 counts.
+terminal_offset_q4 = 38
+# bridge-states results/dev-v006-2A-D.json low_side_loop_ohm, 0.3008 ohm.
+brake_loop_mohm = 301
+# sample-timing results/dev-v006-2A-D.json crest_sample_ticks shunt.
+crest_sample_ticks = 31
+# sample-timing results/dev-v006-2A-D.json slow-decay edge lags, each the
+# mean of its 7.4 V and 3.7 V medians as oscnb scales.edge_lags takes it:
+# shunt on 47 / 41, tap on 42 / 37, off 15 / 13, shunt settle 75 / 69.
+# Q4 ticks.
+shunt_on_lag_q4 = 704
+tap_on_lag_q4 = 632
+off_lag_q4 = 224
+shunt_settle_q4 = 1152
+
 [defaults]
 pos_min_phys_counts = 0
 pos_max_phys_counts = 4095
@@ -90,12 +123,12 @@ baud = "B1000000"
 
 # Boot limits until the host supplies nameplate and thermal values.
 [protection]
-# The maxon A-max 12 data sheet gives 59.5 K/W winding to ambient and a
-# 5.03 s winding constant (source linked in control-theory). At a 60 K
-# rise, an assumed 5 ohm winding would hold about 0.45 A in free air. The
-# 250 mA default leaves unmeasured enclosure margin; the host must replace
-# it with the actual motor's rating.
-i_cont_ma = 250
+# The press detector's trigger (a held current over it with the shaft
+# still) and the level Yield folds the limit to. Not a thermal rating:
+# the winding estimate's cutoff is the one thermal limit. A default to
+# start from; the host replaces it with a value for the actual motor and
+# gear train.
+yield_current_ma = 250
 # Below the fold so a held press does not unfold.
 stall_release_ma = 90
 # Copper and shunt guard, not a gear-train limit: 2.2 A sits above any
@@ -103,18 +136,15 @@ stall_release_ma = 90
 # (~2.3 A over its 1.10 V reference on 60 mOhm, the amplifier topping out
 # at VDD - 0.16 V), so the trip stays measurable.
 oc_trip_ma = 2200
+# The trip's window: 8 samples at the 20 kHz tick.
 oc_trip_us = 400
 # The octave below the reference motor's winding constant, so the estimate
 # rises sooner.
 thermal_tau_s = 4
 # 90 C.
 cutoff_cc = 9000
-# True brown-out floor, not a battery-health line: the default must sit
-# below every legal supply, and a USB-fed 5 V bench bus idles at ~4.3 V.
-# Pack-health thresholds are per-product tuning, written by the host.
-v_undervolt_mv = 2900
 # About what a USB lead and its connectors add, so a 500 mA cap folds over
-# the 400 mV above the floor; a pack's floor and source are per-product
-# tuning, written by the host.
+# the 400 mV above the rail floor. A board default: the host may write the
+# fold's slope for the source at hand.
 rail_source_mohm = 800
 drive_polarity = true

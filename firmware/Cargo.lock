@@ -96,7 +96,8 @@ checksum = "4bd422bfb4f24a97243f60b6a4443e63d810c925d8da4bb2d8fde26a7c1d57ec"
 
 [[package]]
 name = "control-table"
-version = "0.0.0"
+version = "0.1.0"
+source = "git+https://github.com/OpenServoCore/control-table?branch=main#fe1fae10518c6b1668436058f5cdc3446829cef2"
 dependencies = [
  "control-table-derive",
  "defmt",
@@ -105,7 +106,8 @@ dependencies = [
 
 [[package]]
 name = "control-table-derive"
-version = "0.0.0"
+version = "0.1.0"
+source = "git+https://github.com/OpenServoCore/control-table?branch=main#fe1fae10518c6b1668436058f5cdc3446829cef2"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -439,7 +441,16 @@ dependencies = [
 
 [[package]]
 name = "osc-protocol"
-version = "0.0.0"
+version = "0.1.0"
+source = "git+https://github.com/OpenServoCore/osc-protocol?branch=main#a0e598c326737765fc66ac2b13e675e7efb49690"
+
+[[package]]
+name = "osc-servo-abi"
+version = "0.1.0"
+dependencies = [
+ "control-table",
+ "osc-protocol",
+]
 
 [[package]]
 name = "osc-servo-ch32"
@@ -450,6 +461,7 @@ dependencies = [
  "defmt",
  "osc-log",
  "osc-protocol",
+ "osc-servo-abi",
  "osc-servo-core",
  "osc-servo-drivers",
  "portable-atomic",
@@ -459,7 +471,7 @@ dependencies = [
 
 [[package]]
 name = "osc-servo-core"
-version = "0.1.2"
+version = "0.2.1"
 dependencies = [
  "bbqueue",
  "bitflags 2.11.1",
@@ -469,6 +481,7 @@ dependencies = [
  "heapless",
  "osc-log",
  "osc-protocol",
+ "osc-servo-abi",
  "portable-atomic",
 ]
 
@@ -479,6 +492,7 @@ dependencies = [
  "heapless",
  "osc-log",
  "osc-protocol",
+ "osc-servo-abi",
  "osc-servo-core",
 ]
 
