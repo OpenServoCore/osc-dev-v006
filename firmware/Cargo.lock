@@ -97,17 +97,17 @@ checksum = "4bd422bfb4f24a97243f60b6a4443e63d810c925d8da4bb2d8fde26a7c1d57ec"
 [[package]]
 name = "control-table"
 version = "0.1.0"
-source = "git+https://github.com/OpenServoCore/control-table?branch=main#fe1fae10518c6b1668436058f5cdc3446829cef2"
+source = "git+https://github.com/OpenServoCore/control-table?branch=main#4ba344f843aadc535a2d340cca4f0000c422d5a1"
 dependencies = [
  "control-table-derive",
  "defmt",
- "heapless",
+ "tinyslice",
 ]
 
 [[package]]
 name = "control-table-derive"
 version = "0.1.0"
-source = "git+https://github.com/OpenServoCore/control-table?branch=main#fe1fae10518c6b1668436058f5cdc3446829cef2"
+source = "git+https://github.com/OpenServoCore/control-table?branch=main#4ba344f843aadc535a2d340cca4f0000c422d5a1"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -420,6 +420,7 @@ dependencies = [
  "qingke",
  "qingke-rt",
  "tinyboot-ch32",
+ "tinymem",
 ]
 
 [[package]]
@@ -442,7 +443,7 @@ dependencies = [
 [[package]]
 name = "osc-protocol"
 version = "0.1.0"
-source = "git+https://github.com/OpenServoCore/osc-protocol?branch=main#a0e598c326737765fc66ac2b13e675e7efb49690"
+source = "git+https://github.com/OpenServoCore/osc-protocol?branch=main#1a46add3c523609ec2405d7fee5715f35d90c49c"
 
 [[package]]
 name = "osc-servo-abi"
@@ -467,6 +468,7 @@ dependencies = [
  "portable-atomic",
  "riscv 0.12.1",
  "tinyboot-ch32",
+ "tinymem",
 ]
 
 [[package]]
@@ -907,6 +909,16 @@ dependencies = [
  "embedded-io",
  "embedded-io-async",
 ]
+
+[[package]]
+name = "tinymem"
+version = "0.1.0"
+source = "git+https://github.com/OpenServoCore/tinymem#f85d55c2719a7e58b56347235ee34836926b5e61"
+
+[[package]]
+name = "tinyslice"
+version = "0.1.0"
+source = "git+https://github.com/OpenServoCore/tinyslice#974fca137c20ad52cdc103a3febffad15b3584f6"
 
 [[package]]
 name = "toml"
