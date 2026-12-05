@@ -97,17 +97,19 @@ checksum = "4bd422bfb4f24a97243f60b6a4443e63d810c925d8da4bb2d8fde26a7c1d57ec"
 [[package]]
 name = "control-table"
 version = "0.1.0"
-source = "git+https://github.com/OpenServoCore/control-table?branch=main#4ba344f843aadc535a2d340cca4f0000c422d5a1"
+source = "git+https://github.com/OpenServoCore/control-table?branch=main#6ca7029d5bf779b9a92159c6dc319513940e6885"
 dependencies = [
+ "bitflags 2.11.1",
  "control-table-derive",
  "defmt",
+ "heapless",
  "tinyslice",
 ]
 
 [[package]]
 name = "control-table-derive"
 version = "0.1.0"
-source = "git+https://github.com/OpenServoCore/control-table?branch=main#4ba344f843aadc535a2d340cca4f0000c422d5a1"
+source = "git+https://github.com/OpenServoCore/control-table?branch=main#6ca7029d5bf779b9a92159c6dc319513940e6885"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -279,9 +281,9 @@ checksum = "ed5909b6e89a2db4456e54cd5f673791d7eca6732202bbf2a9cc504fe2f9b84a"
 
 [[package]]
 name = "heapless"
-version = "0.9.3"
+version = "0.9.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "25ba4bd83f9415b58b4ed8dc5714c76e626a105be4646c02630ad730ad3b5aa4"
+checksum = "411fdef4df93751117bd9ef8caa0e7f99c65dafec5bd84313eb8e2fdd75e32f2"
 dependencies = [
  "hash32",
  "stable_deref_trait",
@@ -443,12 +445,14 @@ dependencies = [
 [[package]]
 name = "osc-protocol"
 version = "0.1.0"
-source = "git+https://github.com/OpenServoCore/osc-protocol?branch=main#1a46add3c523609ec2405d7fee5715f35d90c49c"
+source = "git+https://github.com/OpenServoCore/osc-protocol?branch=main#bda742cd094e12ac844b27b65d5dc7b52202242c"
 
 [[package]]
 name = "osc-servo-abi"
 version = "0.1.0"
+source = "git+https://github.com/OpenServoCore/osc-servo-abi?branch=main#139be1a88cd3e597ad555eb640081effd03b64ec"
 dependencies = [
+ "bitflags 2.11.1",
  "control-table",
  "osc-protocol",
 ]
@@ -460,6 +464,7 @@ dependencies = [
  "ch32-metapac",
  "critical-section",
  "defmt",
+ "heapless",
  "osc-log",
  "osc-protocol",
  "osc-servo-abi",
@@ -469,6 +474,7 @@ dependencies = [
  "riscv 0.12.1",
  "tinyboot-ch32",
  "tinymem",
+ "tinyslice",
 ]
 
 [[package]]
@@ -476,7 +482,6 @@ name = "osc-servo-core"
 version = "0.2.1"
 dependencies = [
  "bbqueue",
- "bitflags 2.11.1",
  "control-table",
  "critical-section",
  "defmt",
@@ -485,17 +490,20 @@ dependencies = [
  "osc-protocol",
  "osc-servo-abi",
  "portable-atomic",
+ "tinyslice",
 ]
 
 [[package]]
 name = "osc-servo-drivers"
 version = "0.0.0"
 dependencies = [
+ "control-table",
  "heapless",
  "osc-log",
  "osc-protocol",
  "osc-servo-abi",
  "osc-servo-core",
+ "tinyslice",
 ]
 
 [[package]]
@@ -913,12 +921,12 @@ dependencies = [
 [[package]]
 name = "tinymem"
 version = "0.1.0"
-source = "git+https://github.com/OpenServoCore/tinymem#f85d55c2719a7e58b56347235ee34836926b5e61"
+source = "git+https://github.com/OpenServoCore/tinymem#3156727b3513cf4ec0a812ea0fc3553339b59eb5"
 
 [[package]]
 name = "tinyslice"
 version = "0.1.0"
-source = "git+https://github.com/OpenServoCore/tinyslice#974fca137c20ad52cdc103a3febffad15b3584f6"
+source = "git+https://github.com/OpenServoCore/tinyslice#039cb82ff9d3f4643894691b9a2214cf4b2049aa"
 
 [[package]]
 name = "toml"
