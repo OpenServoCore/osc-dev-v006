@@ -4,7 +4,7 @@
 
 OSC Dev V006 is a KiCad development board built around the CH32V006 RISC-V microcontroller. It was built for [OpenServoCore](https://github.com/OpenServoCore), an open smart-servo project.
 
-Firmware for a smart servo has to be brought up and measured against a real motor, potentiometer and bus. This board connects to the motor and the pot of a gutted hobby servo (SG90, MG90 and similar). It has an H-bridge to drive the motor. It senses the bidirectional motor current, both motor terminal voltages, the supply voltage, two position channels and a temperature input. All of this is on one 50 x 40 mm board, and the board talks on the same three-wire bus as a servo. This repository holds the board's KiCad project. The board's firmware crate goes in a `firmware/` folder, which this repository does not have yet. [hardware/CHANGELOG.md](hardware/CHANGELOG.md) gives the state of each revision.
+Firmware for a smart servo has to be brought up and measured against a real motor, potentiometer and bus. This board connects to the motor and the pot of a gutted hobby servo (SG90, MG90 and similar). It has an H-bridge to drive the motor. It senses the bidirectional motor current, both motor terminal voltages, the supply voltage, two position channels and a temperature input. All of this is on one 50 x 40 mm board, and the board talks on the same three-wire bus as a servo. This repository holds the board's KiCad project. The `firmware/` folder holds the board's firmware: the servo image and its bootloader ([firmware/README.md](firmware/README.md)). [hardware/CHANGELOG.md](hardware/CHANGELOG.md) gives the state of each revision.
 
 ![Front](hardware/docs/front.webp)
 
@@ -78,3 +78,5 @@ Then check the new part:
 ## License
 
 The hardware design files in `hardware/` (schematics, layout and the board library) are licensed under [CERN-OHL-P v2.0](LICENSE-HARDWARE).
+
+The firmware in `firmware/` and the scripts in `scripts/` are licensed under either of [Apache License, Version 2.0](LICENSE-APACHE) or [MIT license](LICENSE-MIT) at your option.

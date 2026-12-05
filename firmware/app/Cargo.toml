@@ -10,7 +10,7 @@ test  = false
 bench = false
 
 [dependencies]
-osc-servo-ch32      = { path = "../../../servo-ch32", default-features = false, features = ["ch32v006x8x6", "rt", "tinymem"] }
+osc-servo-ch32      = { git = "https://github.com/OpenServoCore/osc-servo-ch32", branch = "main", default-features = false, features = ["ch32v006x8x6", "rt", "tinymem"] }
 # The program picks the shape of its mem routines: the unrolled memcpy is
 # faster than the byte loop from 3 bytes up on the V006.
 tinymem       = { git = "https://github.com/OpenServoCore/tinymem", features = ["unrolled-memcpy"] }
@@ -37,4 +37,4 @@ experiment = ["osc-servo-ch32/experiment"]
 margin = ["bench", "osc-servo-ch32/loop-margin"]
 
 [build-dependencies]
-osc-board-file = { path = "../../../lib/board-file" }
+osc-board-file = { git = "https://github.com/OpenServoCore/osc-board-file", branch = "main" }

@@ -29,7 +29,7 @@ opt-level = "z"
 opt-level = "z"
 
 # Every function, and every block a predecessor does not fall into, starts
-# 4-aligned (v006-performance.md, scripts/check-hot-align.sh). Fat LTO codegens
+# 4-aligned (osc-servo-ch32 docs/v006-performance.md). Fat LTO codegens
 # in the binary crate, so this covers the whole app image and not the boot.
 [profile.dev.package.osc-dev-v006-app]
 rustflags = [
@@ -57,7 +57,7 @@ opt-level = "z"
 opt-level = "z"
 
 # Every function, and every block a predecessor does not fall into, starts
-# 4-aligned (v006-performance.md, scripts/check-hot-align.sh). Fat LTO codegens
+# 4-aligned (osc-servo-ch32 docs/v006-performance.md). Fat LTO codegens
 # in the binary crate, so this covers the whole app image and not the boot.
 [profile.release.package.osc-dev-v006-app]
 rustflags = [
