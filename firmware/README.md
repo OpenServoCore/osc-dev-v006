@@ -28,12 +28,16 @@ The script writes the images to `~/.cache/osc-build/out/<rev>/`. When `$OSC_BUIL
 
 ## Flashing
 
-On a new board, write both images over a WCH-LinkE on J201, for example with [wlink](https://github.com/ch32-rs/wlink). Run it from the folder that `scripts/build-image.sh` wrote. The bootloader goes into system flash at `0x1FFF0000` and the app goes to `0x08000000`:
+On a new board, write both images over a WCH-LinkE on J201 with [wlink](https://github.com/ch32-rs/wlink). Run it from the folder that `scripts/build-image.sh` wrote. The bootloader goes into system flash at `0x1FFF0000` and the app goes to `0x08000000`:
 
 ```sh
 wlink flash --address 0x1FFF0000 osc-dev-v006-boot.bin
 wlink flash --address 0x08000000 osc-dev-v006-app.bin
 ```
+
+`wlink flash osc-dev-v006-app.elf` also writes the app, from its ELF and with no address. The boot ELF links at the alias address 0, so the bootloader is always written from its `.bin`.
+
+The first boot also sets the USER option byte with wlink. The `wlink unprotect` command rewrites it from `0xF7` to `0xFF`, which sets `RST_MODE=11` ([board reference, First boot](../docs/board-reference.md#first-boot)).
 
 When the board runs the bootloader, a new app image can be installed over the bus with [osc-bus](https://github.com/OpenServoCore/osc-bus) through the [osc-host-ch32](https://github.com/OpenServoCore/osc-host-ch32) USB adapter:
 
