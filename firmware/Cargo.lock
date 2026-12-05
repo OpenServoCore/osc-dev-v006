@@ -458,7 +458,7 @@ dependencies = [
 [[package]]
 name = "osc-servo-ch32"
 version = "0.1.0"
-source = "git+https://github.com/OpenServoCore/osc-servo-ch32?branch=main#5a59f792b6b3e82a834831f180e7886b03cec3a9"
+source = "git+https://github.com/OpenServoCore/osc-servo-ch32?branch=main#06c9cb5cd7a71a2b9fd36f6f1c12ea13547363ba"
 dependencies = [
  "ch32-metapac",
  "critical-section",
@@ -478,7 +478,7 @@ dependencies = [
 [[package]]
 name = "osc-servo-core"
 version = "0.2.1"
-source = "git+https://github.com/OpenServoCore/osc-servo-core?branch=main#e3ea2d2081495107136a62226cbf39c177e6166b"
+source = "git+https://github.com/OpenServoCore/osc-servo-core?branch=main#a34a32133a7483aaaf5a973228a123b9c19153f0"
 dependencies = [
  "bbqueue",
  "control-table",
@@ -493,7 +493,7 @@ dependencies = [
 [[package]]
 name = "osc-servo-drivers"
 version = "0.1.0"
-source = "git+https://github.com/OpenServoCore/osc-servo-drivers?branch=main#f9f8c32a32f0ca9634a21aad84e9c90e8edbad2a"
+source = "git+https://github.com/OpenServoCore/osc-servo-drivers?branch=main#d07878a726d4aa1b32e8c4a36d7dc0fdd18d098a"
 dependencies = [
  "control-table",
  "dma-buffers",

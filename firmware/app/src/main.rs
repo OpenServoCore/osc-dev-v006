@@ -1,6 +1,5 @@
 #![no_std]
 #![no_main]
-#![feature(fn_align)]
 
 use panic_halt as _;
 
