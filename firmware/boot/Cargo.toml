@@ -1,0 +1,17 @@
+[package]
+name    = "osc-dev-v006-boot"
+version = "0.1.0"
+edition.workspace = true
+
+[[bin]]
+name  = "osc-dev-v006-boot"
+test  = false
+bench = false
+
+[dependencies]
+tinyboot-ch32    = { version = "0.7.2", default-features = false, features = ["ch32v006x8x6", "system-flash"] }
+tinyboot-ch32-rt = "0.4.1"
+panic-halt       = "1"
+
+[build-dependencies]
+osc-board-file = { git = "https://github.com/OpenServoCore/osc-board-file", branch = "main" }
