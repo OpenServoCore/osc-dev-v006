@@ -205,15 +205,15 @@ Rev. 2A and 2B boards and the measurement notebooks use the older names, where a
 
 ## Programming
 
-A WCH-LinkE on J201 programs the board. The LinkE uses the CH32V006's 1-wire protocol on `SWDIO`.
+A WCH-LinkE on J201 programs the board with [wlink](https://github.com/ch32-rs/wlink). The LinkE uses the CH32V006's 1-wire protocol on `SWDIO`.
 
 ### First boot
 
 The MCU's `nRST` and the op-amp `+` input share pin `PD7`. New chips come from the factory with `RST_MODE=10`, so the pin is the reset input. The sense network holds the pin at about 0.8 V. If the network were connected, that voltage would keep the MCU in reset. JP201 breaks the connection until the option byte is flipped:
 
 1. Check that JP201 is open (no solder bridges the pads).
-2. Flash the board.
-3. Program the USER option bytes over the WCH-LinkE to set `RST_MODE=11`. This makes `PD7` a GPIO.
+2. Flash the board ([firmware/README.md](../firmware/README.md#flashing)).
+3. Run `wlink unprotect`. It rewrites the USER option byte from `0xF7` to `0xFF`. This sets `RST_MODE=11` and makes `PD7` a GPIO.
 4. Close JP201 with a small solder blob.
 
 Do not close JP201 before step 3 is done. On an unprovisioned chip the op-amp network holds the pin low, and the chip stays in reset. Opening the jumper again recovers it.

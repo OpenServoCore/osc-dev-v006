@@ -29,7 +29,7 @@ KiCad render of Rev. 2A. The board in this repository is Rev. 3A.
 5. Do the first boot. The op-amp input shares the MCU's reset pin, so the solder jumper JP201 ships open.
    1. Check that JP201 is open.
    2. Flash the bootloader and the servo image, as [Firmware](#firmware) describes.
-   3. Program the USER option bytes over the WCH-LinkE to set `RST_MODE=11`. This makes `PD7` a GPIO.
+   3. Run `wlink unprotect` over the WCH-LinkE. It rewrites the USER option byte from `0xF7` to `0xFF`. This sets `RST_MODE=11` and makes `PD7` a GPIO.
    4. Close JP201 with a small solder blob. Current sense works from this step on.
 
    If JP201 is closed before the option bytes are set, the chip stays in reset. To recover the chip, open the jumper again.
@@ -46,12 +46,14 @@ Build both images from the repository root. The script prints the folder it writ
 scripts/build-image.sh HEAD
 ```
 
-On a new board, write both images over the WCH-LinkE on J201 from that folder, for example with [wlink](https://github.com/ch32-rs/wlink). The bootloader goes into system flash:
+On a new board, write both images over the WCH-LinkE on J201 from that folder with [wlink](https://github.com/ch32-rs/wlink). The bootloader goes into system flash:
 
 ```sh
 wlink flash --address 0x1FFF0000 osc-dev-v006-boot.bin
 wlink flash --address 0x08000000 osc-dev-v006-app.bin
 ```
+
+`wlink flash osc-dev-v006-app.elf` also writes the app, from its ELF and with no address.
 
 After that, a new app image can also be installed over the bus, as [firmware/README.md](firmware/README.md) describes.
 
