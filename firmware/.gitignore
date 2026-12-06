@@ -1,8 +1,0 @@
-/target/
-**/target/
-
-# Probe-rs output and debug logs
-*.elf
-*.bin
-rtt.log
-logs/

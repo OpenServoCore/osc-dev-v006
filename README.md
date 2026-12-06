@@ -1,12 +1,10 @@
 # OSC Dev V006
 
-[![CI](https://github.com/OpenServoCore/osc-dev-v006/actions/workflows/ci.yml/badge.svg)](https://github.com/OpenServoCore/osc-dev-v006/actions/workflows/ci.yml)
-[![Hardware license: CERN-OHL-P-2.0](https://img.shields.io/badge/hardware-CERN--OHL--P--2.0-blue)](LICENSE-HARDWARE)
-[![Firmware license: MIT OR Apache-2.0](https://img.shields.io/badge/firmware-MIT%20OR%20Apache--2.0-blue)](#license)
+[![License: CERN-OHL-P-2.0](https://img.shields.io/badge/license-CERN--OHL--P--2.0-blue)](LICENSE-HARDWARE)
 
 OSC Dev V006 is a KiCad development board built around the CH32V006 RISC-V microcontroller. It was built for [OpenServoCore](https://github.com/OpenServoCore), an open smart-servo project.
 
-Firmware for a smart servo has to be brought up and measured against a real motor, potentiometer and bus. This board connects to the motor and the potentiometer of a gutted hobby servo (SG90, MG90 and similar). It has an H-bridge to drive the motor. It senses the bidirectional motor current, both motor terminal voltages, the supply voltage, two position channels and a temperature input. All of this is on one 50 x 40 mm board. The board talks on the same three-wire bus as a servo. This repository holds the board's KiCad project. The `firmware/` folder holds the servo image and its bootloader ([firmware/README.md](firmware/README.md)). [hardware/CHANGELOG.md](hardware/CHANGELOG.md) gives the state of each revision.
+Firmware for a smart servo has to be brought up and measured against a real motor, potentiometer and bus. This board connects to the motor and the potentiometer of a gutted hobby servo (SG90, MG90 and similar). It has an H-bridge to drive the motor. It senses the bidirectional motor current, both motor terminal voltages, the supply voltage, two position channels and a temperature input. All of this is on one 50 x 40 mm board. The board talks on the same three-wire bus as a servo. This repository holds the board's KiCad project. The board's firmware images are built and released from [osc-servo-firmware](https://github.com/OpenServoCore/osc-servo-firmware). [hardware/CHANGELOG.md](hardware/CHANGELOG.md) gives the state of each revision.
 
 ![Front](hardware/docs/front.webp)
 
@@ -36,26 +34,18 @@ KiCad render of Rev. 2A. The board in this repository is Rev. 3A.
 
 ## Firmware
 
-The `firmware/` folder holds two images for the CH32V006. The servo image is built on [osc-servo-ch32](https://github.com/OpenServoCore/osc-servo-ch32). The [tinyboot](https://github.com/OpenServoCore/tinyboot) bootloader runs from the chip's system flash. The build needs nightly Rust with `rust-src` and the `llvm-tools` component (`rustup component add llvm-tools`). `firmware/rust-toolchain.toml` selects nightly Rust with `rust-src`.
+The board runs two images for the CH32V006: the servo image, built on [osc-servo-ch32](https://github.com/OpenServoCore/osc-servo-ch32), and the [tinyboot](https://github.com/OpenServoCore/tinyboot) bootloader, which runs from the chip's system flash. [osc-servo-firmware](https://github.com/OpenServoCore/osc-servo-firmware) builds both from the board config of each revision, `boards/osc-dev-v006/<revision>.toml`. Rev. 2A and Rev. 3A have a board config. Rev. 2B has none, because no Rev. 2B board was built.
 
-The firmware is configured for the Rev. 2B board (`hw_rev = 2` in `firmware/board.toml`). Rev. 3A moves pins, and its board configuration follows when a Rev. 3A board runs.
-
-Build both images from the repository root. The script prints the folder it writes the images to, `~/.cache/osc-build/out/<rev>/` by default:
+Each firmware release of osc-servo-firmware has one zip per board revision, `osc-dev-v006-<revision>-firmware-<version>.zip`. On a new board, write both images from the zip over the WCH-LinkE on J201 with [wlink](https://github.com/ch32-rs/wlink). The bootloader goes into system flash:
 
 ```sh
-scripts/build-image.sh HEAD
+wlink flash --address 0x1FFF0000 boot.bin
+wlink flash --address 0x08000000 app.bin
 ```
 
-On a new board, write both images over the WCH-LinkE on J201 from that folder with [wlink](https://github.com/ch32-rs/wlink). The bootloader goes into system flash:
+`wlink flash app.elf` also writes the app, from its ELF and with no address.
 
-```sh
-wlink flash --address 0x1FFF0000 osc-dev-v006-boot.bin
-wlink flash --address 0x08000000 osc-dev-v006-app.bin
-```
-
-`wlink flash osc-dev-v006-app.elf` also writes the app, from its ELF and with no address.
-
-After that, a new app image can also be installed over the bus, as [firmware/README.md](firmware/README.md) describes.
+After that, a new app image can also be installed over the bus. The bootloader accepts only an app image built for the same board revision.
 
 ## Using the board
 
@@ -74,9 +64,8 @@ After that, a new app image can also be installed over the bus, as [firmware/REA
 - [docs/measured-rev-2a.md](docs/measured-rev-2a.md) - PWM and ADC timing and sense-chain figures measured on a Rev. 2A board.
 - [docs/fabrication.md](docs/fabrication.md) - the JLCPCB order, surface finish, cost and first-board checks.
 - [hardware/CHANGELOG.md](hardware/CHANGELOG.md) - the board revisions and what changed in each.
-- [firmware/README.md](firmware/README.md) - the firmware build, flashing and the measurement images.
+- [osc-servo-firmware](https://github.com/OpenServoCore/osc-servo-firmware) - the board configs, the firmware build, the measurement images and the firmware releases.
 - [docs/v006-feature-budget.md](docs/v006-feature-budget.md) - what each firmware feature costs in flash, RAM, stack and CPU on this board.
-- [firmware/CHANGELOG.md](firmware/CHANGELOG.md) - the firmware releases.
 - [osc-sg90-v006](https://github.com/OpenServoCore/osc-sg90-v006) - the swap board that puts the same circuit inside an SG90 case.
 - [osc-protocol](https://github.com/OpenServoCore/osc-protocol) - the bus protocol.
 - [osc-host-ch32](https://github.com/OpenServoCore/osc-host-ch32) - the USB adapter for the bus.
@@ -103,20 +92,10 @@ Then check the new part:
 - Every pin has a type. Supply and ground pins are power_in, signal pins are input or output, and connector pins are passive. No pin is `unspecified`.
 - The 3D model shows correctly in the KiCad 3D viewer.
 
-### Firmware
+### Releases
 
-CI runs these checks in `firmware/` on every pull request. It also builds the `bench`, `bench-window`, `experiment` and `margin` app images.
-
-```sh
-cargo fmt --all -- --check
-cargo clippy --workspace -- -D warnings
-cargo check --workspace
-cargo build --release -p osc-dev-v006-app
-cargo build --release -p osc-dev-v006-boot
-```
+A `rev-<revision>` tag, such as `rev-3A`, releases the fabrication outputs of that revision. The release workflow checks the board with ERC and DRC and builds the Gerbers, the drill files, the BOM, the placement file and the schematic PDF with kicad-cli. The tag's revision must have a section in [hardware/CHANGELOG.md](hardware/CHANGELOG.md).
 
 ## License
 
 The hardware design files in `hardware/` (schematics, layout and the board library) are licensed under [CERN-OHL-P v2.0](LICENSE-HARDWARE).
-
-The firmware in `firmware/` and the scripts in `scripts/` are licensed under either of [Apache License, Version 2.0](LICENSE-APACHE) or [MIT license](LICENSE-MIT) at your option.
