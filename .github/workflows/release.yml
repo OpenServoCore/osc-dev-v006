@@ -33,8 +33,12 @@ jobs:
         run: |
           sudo add-apt-repository --yes ppa:kicad/kicad-10.0-releases
           sudo apt-get update
-          sudo apt-get install --yes --no-install-recommends kicad
+          sudo apt-get install --yes --no-install-recommends kicad kicad-footprints
           kicad-cli version | grep -q '^10\.'
+          # The schematic links some parts to KiCad's standard footprint
+          # libraries: give kicad-cli the default global table.
+          mkdir -p ~/.config/kicad/10.0
+          cp /usr/share/kicad/template/fp-lib-table ~/.config/kicad/10.0/
       - name: Read the board revision
         id: rev
         run: |
