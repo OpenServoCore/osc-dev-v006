@@ -51,7 +51,7 @@ Rev 2A and later are commits in this repository's history. Rev A and Rev B are o
 
 ## Rev 2B - 2026-11-18
 
-**Status:** Schematic and layout done, not fabricated yet. The sense chain is the one that Rev. 2A board #1 and the reworked bench boards already run, now in copper. The board silk reads `Dev V006 Rev. 2B`.
+**Status:** Schematic and layout done. The boards were fabricated but not assembled. The sense chain is the one that Rev. 2A board #1 and the reworked bench boards already run, now in copper. The board silk reads `Dev V006 Rev. 2B`.
 
 ### Removed
 
