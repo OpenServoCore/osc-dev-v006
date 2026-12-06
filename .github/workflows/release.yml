@@ -24,7 +24,9 @@ env:
 jobs:
   fab:
     name: build and release the fabrication outputs
-    runs-on: ubuntu-latest
+    # The KiCad 10 PPA builds for 24.04; a newer image falls back to the
+    # distro's KiCad 9, which cannot read these files.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - name: Install KiCad 10
@@ -32,6 +34,7 @@ jobs:
           sudo add-apt-repository --yes ppa:kicad/kicad-10.0-releases
           sudo apt-get update
           sudo apt-get install --yes --no-install-recommends kicad
+          kicad-cli version | grep -q '^10\.'
       - name: Read the board revision
         id: rev
         run: |
