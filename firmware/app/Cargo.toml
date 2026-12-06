@@ -14,7 +14,7 @@ bench = false
 osc-servo-ch32      = { git = "https://github.com/OpenServoCore/osc-servo-ch32", branch = "main", default-features = false, features = ["ch32v006x8x6", "rt", "tinymem"] }
 # The program picks the shape of its mem routines: the unrolled memcpy is
 # faster than the byte loop from 3 bytes up on the V006.
-tinymem       = { git = "https://github.com/OpenServoCore/tinymem", features = ["unrolled-memcpy"] }
+tinymem       = { version = "0.1", features = ["unrolled-memcpy"] }
 tinyboot-ch32 = { version = "0.7.2", default-features = false, features = ["ch32v006x8x6", "system-flash"] }
 qingke        = { version = "0.8.2", features = ["v2c", "critical-section-impl"] }
 qingke-rt     = { version = "0.8.2", features = ["v2c"] }
