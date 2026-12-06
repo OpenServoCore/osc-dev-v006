@@ -12,7 +12,7 @@ fn main() {
     // `app_version!` the compatibility key.
     let board = std::path::Path::new(&manifest_dir).join("../board.toml");
     println!("cargo:rerun-if-changed=../board.toml");
-    let generated = osc_board_file::emit_board_config(&board).unwrap_or_else(|e| {
+    let generated = osc_board_spec::emit_board_config(&board).unwrap_or_else(|e| {
         eprintln!("{e}");
         std::process::exit(1)
     });

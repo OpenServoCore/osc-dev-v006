@@ -411,9 +411,9 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50"
 
 [[package]]
-name = "osc-board-file"
+name = "osc-board-spec"
 version = "0.1.0"
-source = "git+https://github.com/OpenServoCore/osc-board-file?branch=main#c26a49f98fac5c5236bd510d464b4efe6ba26b3f"
+source = "git+https://github.com/OpenServoCore/osc-board-spec?branch=main#6fc310871d98d34c4bb7c6d277d844b278e13311"
 dependencies = [
  "toml",
 ]
@@ -424,7 +424,7 @@ version = "0.1.0"
 dependencies = [
  "defmt",
  "defmt-rtt",
- "osc-board-file",
+ "osc-board-spec",
  "osc-servo-ch32",
  "panic-halt",
  "qingke",
@@ -437,7 +437,7 @@ dependencies = [
 name = "osc-dev-v006-boot"
 version = "0.1.0"
 dependencies = [
- "osc-board-file",
+ "osc-board-spec",
  "panic-halt",
  "tinyboot-ch32",
  "tinyboot-ch32-rt",

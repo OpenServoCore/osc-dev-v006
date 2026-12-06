@@ -15,4 +15,4 @@ tinyboot-ch32-rt = "0.4.1"
 panic-halt       = "1"
 
 [build-dependencies]
-osc-board-file = { git = "https://github.com/OpenServoCore/osc-board-file", branch = "main" }
+osc-board-spec = { git = "https://github.com/OpenServoCore/osc-board-spec", branch = "main" }
