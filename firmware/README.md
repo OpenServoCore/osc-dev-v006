@@ -62,7 +62,7 @@ The features of `osc-dev-v006-app` build the measurement images. None is on by d
 
 ## Concepts
 
-**`board.toml` describes the board.** It holds the pins, the sense chain, the protection limits and the configuration defaults. A comment gives the reason for each value. The build scripts of both images read it through [osc-board-file](https://github.com/OpenServoCore/osc-board-file), so the app and the bootloader are built from the same file.
+**The board config, `board.toml`, describes the board.** It holds the pins, the sense chain, the protection limits and the configuration defaults. A comment gives the reason for each value. The build scripts of both images read it through [osc-board-spec](https://github.com/OpenServoCore/osc-board-spec), so the app and the bootloader are built from the same file.
 
 **The firmware crates come from their `main` branches.** `Cargo.toml` takes them from git, and `Cargo.lock` pins the revision of each.
 
