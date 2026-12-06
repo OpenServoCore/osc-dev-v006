@@ -34,7 +34,7 @@ KiCad render of Rev. 2A. The board in this repository is Rev. 3A.
 
 ## Firmware
 
-The board runs two images for the CH32V006: the servo image, built on [osc-servo-ch32](https://github.com/OpenServoCore/osc-servo-ch32), and the [tinyboot](https://github.com/OpenServoCore/tinyboot) bootloader, which runs from the chip's system flash. [osc-servo-firmware](https://github.com/OpenServoCore/osc-servo-firmware) builds both from the board config of each revision, `boards/osc-dev-v006/<revision>.toml`. Rev. 2A and Rev. 3A have a board config. Rev. 2B has none, because no Rev. 2B board was built.
+The board runs two images for the CH32V006: the servo image, built on [osc-servo-ch32](https://github.com/OpenServoCore/osc-servo-ch32), and the [tinyboot](https://github.com/OpenServoCore/tinyboot) bootloader, which runs from the chip's system flash. [osc-servo-firmware](https://github.com/OpenServoCore/osc-servo-firmware) builds both from the board config of each revision, `boards/osc-dev-v006/<revision>.toml`. Rev. 2A and Rev. 3A have a board config. Rev. 2B has none, because its boards were fabricated but not assembled.
 
 Each firmware release of osc-servo-firmware has one zip per board revision, `osc-dev-v006-<revision>-firmware-<version>.zip`. On a new board, write both images from the zip over the WCH-LinkE on J201 with [wlink](https://github.com/ch32-rs/wlink). The bootloader goes into system flash:
 
@@ -51,7 +51,7 @@ After that, a new app image can also be installed over the bus. The bootloader a
 
 **Power.** The battery input J101 takes only a 1S-2S LiPo (3.0-8.4 V). The DRV8837 limits the motor rail to 11 V, so 3S is not supported. The battery and the WCH-LinkE's 5 V are OR'd into `VSYS` through two SS54 diodes, so either one or both can be connected. The 3.3 V regulator is small (SOT-23-5, 191 C/W), so the loads on the 3V3 pins have to stay light.
 
-**The bus.** J501 (pin header) and J502 / J503 (JST-PH 3P) carry the same `GND` / `V+` / `DATA` nets, in the order `G` / `V` / `D`. `DATA` is a single-wire half-duplex UART on `PC0`. It has a 22 Ohm series resistor and an ESD clamp, and no buffer. The bus pull-up is at the host end, for example on the [osc-host-ch32](https://github.com/OpenServoCore/osc-host-ch32) USB adapter. The bus speaks the OSC protocol. The [osc-protocol specification](https://github.com/OpenServoCore/osc-protocol/blob/main/docs/specification.md) describes it. `V+` is `VSYS` with no protection, so every board on the chain gets the full input voltage of the upstream board.
+**The bus.** J501 (pin header) and J502 / J503 (JST-PH 3P) carry the same `GND` / `V+` / `DATA` nets, in the order `G` / `V` / `D`. `DATA` is a single-wire half-duplex UART on `PC0`. It has a 22 Ohm series resistor and an ESD clamp, and no buffer. The bus pull-up is at the bus controller's end, for example on the [osc-adapter-ch32](https://github.com/OpenServoCore/osc-adapter-ch32) USB adapter. The bus speaks the OSC protocol. The [osc-protocol specification](https://github.com/OpenServoCore/osc-protocol/blob/main/docs/specification.md) describes it. `V+` is `VSYS` with no protection, so every board on the chain gets the full input voltage of the upstream board.
 
 **Position and temperature.** J401 takes the servo's potentiometer or an analog magnetic encoder on `POS1`. It also takes a dual-output (sin / cos) transducer on `POS1` and `POS2`. `POS2` shares its ADC pin with the temperature input, so the jumper JP401 selects one of them. `NTC`-`IN` selects the onboard thermistor, `EX`-`NTC` selects an external one on J403, and an open JP401 selects `POS2`. A digital encoder goes on the Qwiic connector J202. J402 and J404 take an ADC-sampled IR quadrature encoder, as pins or as a flex landing.
 
@@ -68,7 +68,7 @@ After that, a new app image can also be installed over the bus. The bootloader a
 - [docs/v006-feature-budget.md](docs/v006-feature-budget.md) - what each firmware feature costs in flash, RAM, stack and CPU on this board.
 - [osc-sg90-v006](https://github.com/OpenServoCore/osc-sg90-v006) - the swap board that puts the same circuit inside an SG90 case.
 - [osc-protocol](https://github.com/OpenServoCore/osc-protocol) - the bus protocol.
-- [osc-host-ch32](https://github.com/OpenServoCore/osc-host-ch32) - the USB adapter for the bus.
+- [osc-adapter-ch32](https://github.com/OpenServoCore/osc-adapter-ch32) - the USB adapter for the bus.
 
 ## Contributing
 
