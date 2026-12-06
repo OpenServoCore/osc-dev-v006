@@ -103,7 +103,7 @@ J402 and J404 are the same encoder input in two shapes. J402 has pins for a wire
 
 ### Servo TTL bus - J501 / J502 / J503
 
-OpenServoCore talks over a single-wire half-duplex UART. This is the same electrical layer as a TTL servo bus. The bus has only three wires (`GND` / `V+` / `DATA`), which is the same pin count as a hobby servo cable. The wire protocol on top is **osc-native**. It is OpenServoCore's own break-framed protocol, made for MCUs that cost less than $0.20 ([spec](https://github.com/OpenServoCore/osc-protocol/blob/main/docs/specification.md)).
+OpenServoCore talks over a single-wire half-duplex UART. This is the same electrical layer as a TTL servo bus. The bus has only three wires (`GND` / `V+` / `DATA`), which is the same pin count as a hobby servo cable. On top runs the **OSC protocol**. It is OpenServoCore's own break-framed protocol, made for small MCUs ([spec](https://github.com/OpenServoCore/osc-protocol/blob/main/docs/specification.md)).
 
 Three connectors share the same nets:
 
