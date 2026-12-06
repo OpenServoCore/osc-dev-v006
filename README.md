@@ -18,7 +18,7 @@ KiCad render of Rev. 2A. The board in this repository is Rev. 3A.
 - Low-side current sense on the MCU's own op-amp, in both directions, at about 1.1 mA per count.
 - Both motor terminals stay readable while the bridge coasts, so back-EMF can be measured.
 - One three-wire half-duplex bus (`GND` / `V+` / `DATA`) for commands and telemetry.
-- Runs on a 1S-2S LiPo or on the programmer's 5 V. JLCPCB assembles it for about $12 a board in a batch of five.
+- Runs on a 1S-2S LiPo or on the programmer's 5 V.
 
 ## Getting started
 
