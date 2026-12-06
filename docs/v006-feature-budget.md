@@ -181,7 +181,7 @@ If RAM has to go further than B, these levers are next in order of cost: the pos
 
 ## Method
 
-- Build: `scripts/build-image.sh --bench <rev>`, which builds the release app and the `--features bench` app from one fixed path (the script's header and [firmware/README.md](../firmware/README.md) say why the path matters); add `--window` for the `bench-window` app when a run needs gamma(k), the long ticks or the entry lateness.
+- Build: `scripts/build-image.sh --bench <commit> osc-dev-v006/2A` in [osc-servo-firmware](https://github.com/OpenServoCore/osc-servo-firmware), which builds the release app and the `--features bench` app from one fixed path (the script's header says why the path matters); add `--window` for the `bench-window` app when a run needs gamma(k), the long ticks or the entry lateness.
 - Sections: `llvm-size -A`. Symbols: `llvm-nm -S --size-sort -C`.
 - Flash per module: a pyelftools script walks every CU's line program, drops sequences garbage-collected to address 0, and assigns each 2-byte slot to its innermost project file. If that file is core/std, compiler-builtins or the `math`/`bytes` helpers, the slot goes to the deepest `DW_TAG_inlined_subroutine` call site (or subprogram) that is project code. 48,910 of the 49,386 B of code carry line info. Each estimator and loop file counts to its own row; the phase files (`kernel/phases/*.rs` except `fast.rs`), the scheduler, the config snapshot and the fault latch count to the kernel skeleton.
 - RAM: `llvm-nm` addresses for the statics and the DWARF struct layout for their members (`Shared`, `Kernel<..>`, `ServoBus<..>`, `Session`, `TelChannel`, `Cells`).

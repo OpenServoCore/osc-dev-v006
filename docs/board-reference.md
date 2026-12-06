@@ -212,7 +212,7 @@ A WCH-LinkE on J201 programs the board with [wlink](https://github.com/ch32-rs/w
 The MCU's `nRST` and the op-amp `+` input share pin `PD7`. New chips come from the factory with `RST_MODE=10`, so the pin is the reset input. The sense network holds the pin at about 0.8 V. If the network were connected, that voltage would keep the MCU in reset. JP201 breaks the connection until the option byte is flipped:
 
 1. Check that JP201 is open (no solder bridges the pads).
-2. Flash the board ([firmware/README.md](../firmware/README.md#flashing)).
+2. Flash the board ([Firmware](../README.md#firmware)).
 3. Run `wlink unprotect`. It rewrites the USER option byte from `0xF7` to `0xFF`. This sets `RST_MODE=11` and makes `PD7` a GPIO.
 4. Close JP201 with a small solder blob.
 
