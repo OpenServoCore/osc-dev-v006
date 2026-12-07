@@ -4,7 +4,7 @@ This file describes the Rev. 3A design of the current sense, the motor terminal 
 
 ## Current sense
 
-Motor return current flows through R414 (60 mOhm, 1 %, 50 ppm, 1206) between `PGND` and `GND`. R414 is the only tie between the two grounds, so all of the motor return current has to go through it. Net-tie kelvin taps (NT401 on the `PGND` pad, NT402 on the `GND` pad) feed the MCU's on-chip op-amp. The op-amp runs in bare mode behind an external four-resistor difference network.
+Motor return current flows through R414 (60 mOhm, 1 %, 50 ppm, 1206) between `PGND` and `GND`. R414 is the only tie between the two grounds, so all of the motor return current has to go through it. Net-tie kelvin taps (NT401 on the `PGND` pad, NT402 on the `GND` pad) feed the MCU's on-chip op-amp. The op-amp runs in bare mode behind an external four-resistor difference network. The scheme of a ground-return shunt read through the MCU's on-chip op-amp comes from pat92fr's [Smarter Micro Servo (SMS) Mod](https://hackaday.io/project/176678-smarter-micro-servo-sms-mod) ([source](https://github.com/pat92fr/SMSMod)).
 
 - **Gain.** R407 / R408 12K over R409 / R410 1K gives G = 12. With the 60 mOhm shunt and the source resistance of the `VREF` divider, the scale is 722 mV/A at the ADC, about 1.1 mA per LSB.
 - **Input common mode.** R411 / R412 (3K3) pull `OPA_P` and `OPA_N` up from `+3V3` to about 0.79 V. Without them the inputs sit at about 0.06 V. WCH AN24000 gives a flat offset only from 0.6 V to VDD - 0.6 V. Each 1 % of mismatch between a pull-up and its gain resistor moves the current zero about 0.09 V. The parts are 1 %, so the zero spreads about +/-0.3 V board to board, and firmware has to measure it at boot.
